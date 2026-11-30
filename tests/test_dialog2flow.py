@@ -183,6 +183,8 @@ def test_speakers_named_system_and_user(tmp_path, names, ai_speaker, expected):
     score = DialogFlowScore(reference, ai_speaker=ai_speaker, **flow_kwargs(tmp_path))
     assert score.speakers == expected
     assert 0 < score(renamed([UNRELATED], names)[0]) < score(renamed([support_dialog(9)], names)[0]) <= 1
+
+
 def test_dendrogram_is_saved_without_showing_it(tmp_path, monkeypatch):
     """plt.show() blocked scripts and tests until the window was closed; the plots are saved to files instead."""
     import matplotlib.pyplot as plt
