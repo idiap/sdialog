@@ -18,6 +18,8 @@ All notable changes to SDialog will be documented here.
 
 ### Fixed
 - **sdialog.evaluation**: `DialogFlowScore` and `DialogFlowPPL` work when a speaker is literally named `"User"` or `"System"` and another speaker is mapped, e.g. `ai_speaker="System"` with the dialogues of `sdialog.datasets.STAR`, or speakers `"User"` and `"Agent"`: that speaker was missing from the graph metadata, so scoring raised a `ValueError`.
+- **sdialog.evaluation**: Dialog2Flow dendrogram plots (`dialog2trajectories(dendrogram=True)`) are only saved to a file: they are no longer shown with `plt.show()`, which blocked scripts until the window was closed, and each plot starts from a new figure.
+- **sdialog.evaluation**: `FrechetBERTDistanceEvaluator` works with scipy 1.18, which removed the `disp` argument of `scipy.linalg.sqrtm()` (deprecated since scipy 1.16).
 
 ---
 

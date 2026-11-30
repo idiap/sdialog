@@ -183,6 +183,20 @@ def test_speakers_named_system_and_user(tmp_path, names, ai_speaker, expected):
     score = DialogFlowScore(reference, ai_speaker=ai_speaker, **flow_kwargs(tmp_path))
     assert score.speakers == expected
     assert 0 < score(renamed([UNRELATED], names)[0]) < score(renamed([support_dialog(9)], names)[0]) <= 1
+def test_dendrogram_is_saved_without_showing_it(tmp_path, monkeypatch):
+    """plt.show() blocked scripts and tests until the window was closed; the plots are saved to files instead."""
+    import matplotlib.pyplot as plt
+
+    def fail_show(*args, **kwargs):
+        raise AssertionError("plt.show() must not be called")
+
+    monkeypatch.setattr(plt, "show", fail_show)
+    plt.close("all")
+    dialog2trajectories(REFERENCE, system_speaker_name="Bot", thresholds=[0.6, 0.6], dendrogram=True,
+                        **flow_kwargs(tmp_path))
+    plots = sorted(os.listdir(tmp_path / "d2f" / "plots"))
+    assert len(plots) == 2 and all(p.startswith("dendrogram_") and p.endswith(".png") for p in plots)
+    assert plt.get_fignums() == []  # each plot is closed after saving, so the next one starts from a new figure
 
 
 def test_dialog_flow_ppl(tmp_path):
