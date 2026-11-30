@@ -215,7 +215,9 @@ def test_dialog_flow_score_from_folder(tmp_path):
 
 
 def _trajectory_ids(path):
-    with open(os.path.join(os.path.dirname(path), "clusters", "fakeencoder", "cluster-id-sequences.json")) as reader:
+    # the clusters folder is named after the embedding model, as the trajectories file ("trajectories-<model>.json")
+    model_name = os.path.splitext(os.path.basename(path))[0][len("trajectories-"):]
+    with open(os.path.join(os.path.dirname(path), "clusters", model_name, "cluster-id-sequences.json")) as reader:
         return reader.read()
 
 
